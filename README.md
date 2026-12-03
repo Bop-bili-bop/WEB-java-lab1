@@ -15,3 +15,7 @@ docker compose up -d --wait
 ```
 
 Каталог доступний за `GET http://localhost:8080/api/products`. Тест `PostgresCrudTest` перевіряє CRUD та обмеження на окремому PostgreSQL через Testcontainers. Звіт JaCoCo відкривається з `build/reports/coverage/index.html`. Для зупинки застосунку натисни Ctrl+C і виконай `docker compose down`.
+
+## Feature Toggle · Spring AOP
+
+Гілка `lab-feature-toggle` продовжує `lab3`. Перевір `GET /cats` (HTTP 200) і `GET /cats/products` (HTTP 503). Для протилежної конфігурації запусти `COSMO_CATS_ENABLED=false KITTY_PRODUCTS_ENABLED=true ./gradlew bootRun`. Тест `FeatureToggleTest` перевіряє обидва стани через Spring AOP.
