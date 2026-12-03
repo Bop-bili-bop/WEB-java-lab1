@@ -1,12 +1,17 @@
 package com.example.spacecatsmarket.domain;
 
+import jakarta.persistence.*;
 import java.util.Objects;
 
+@Entity
 public class Category {
 
-	private final String id;
-	private final String name;
-	private final String description;
+	protected Category() {}
+
+	@Id
+	private String id;
+	private String name;
+	private String description;
 
 	public Category(String id, String name, String description) {
 		this.id = Objects.requireNonNull(id, "id must not be null");
