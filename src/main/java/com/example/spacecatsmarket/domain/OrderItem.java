@@ -1,13 +1,17 @@
 package com.example.spacecatsmarket.domain;
 
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Embeddable
 public class OrderItem {
 
-	private final String productId;
-	private final int quantity;
-	private final BigDecimal unitPrice;
+	protected OrderItem() {}
+
+	private String productId;
+	private int quantity;
+	private BigDecimal unitPrice;
 
 	public OrderItem(String productId, int quantity, BigDecimal unitPrice) {
 		this.productId = Objects.requireNonNull(productId, "productId must not be null");

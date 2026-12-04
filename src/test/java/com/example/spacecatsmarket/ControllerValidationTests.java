@@ -1,5 +1,6 @@
 package com.example.spacecatsmarket;
 
+import org.springframework.test.context.ActiveProfiles;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -14,6 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 class ControllerValidationTests {
 	@Autowired
@@ -62,4 +64,20 @@ class ControllerValidationTests {
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.title").value("Validation failed"));
 	}
+
+    @Test
+    @org.springframework.transaction.annotation.Transactional
+    void productRoutesReadUpdateAndDeletePersistedProduct() throws Exception {
+        String url = "/api/products/prd-star-yarn";
+        mockMvc.perform(get("/api/products")).andExpect(status().isOk());
+        mockMvc.perform(get(url)).andExpect(jsonPath("$.name").value("Star Antigravity Yarn"));
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put(url)
+                .contentType(MediaType.APPLICATION_JSON).content("""
+                  {"name":"Lunar Lamp","description":"A durable orbital lamp","price":49.90,
+                   "categoryId":"cat-furniture","sellerEmail":"seller@example.com","stockQuantity":5}
+                  """)).andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Lunar Lamp"));
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete(url))
+                .andExpect(status().isNoContent());
+        mockMvc.perform(get(url)).andExpect(status().isNotFound());
+    }
 }

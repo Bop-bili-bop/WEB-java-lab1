@@ -3,7 +3,7 @@ name: Build and test coverage
 on:
   pull_request:
   push:
-    branches: [lab2]
+    branches: [lab2, lab3, lab-feature-toggle, lab4-kafka]
 
 permissions:
   contents: read

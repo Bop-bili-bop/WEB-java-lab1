@@ -5,16 +5,8 @@ jacoco {
 	reportsDirectory = layout.buildDirectory.dir('reports/coverage')
 }
 
-def serviceClasses = files(sourceSets.main.output.classesDirs.files.collect {
-	fileTree(dir: it, include: [
-			'com/example/spacecatsmarket/application/ProductService*',
-			'com/example/spacecatsmarket/application/exception/**'
-	])
-})
-
 jacocoTestReport {
 	dependsOn test
-	classDirectories.setFrom(serviceClasses)
 	reports {
 		csv.required = true
 		xml.required = true
@@ -26,10 +18,18 @@ jacocoTestReport {
 
 jacocoTestCoverageVerification {
 	dependsOn jacocoTestReport
-	classDirectories.setFrom(serviceClasses)
 	violationRules {
+        rule {
+            element = 'CLASS'
+            includes = ['com.example.spacecatsmarket.application.ProductService',
+                        'com.example.spacecatsmarket.application.exception.*']
+            limit {
+                counter = 'LINE'
+                minimum = minimumServiceCoverage
+            }
+        }
 		rule {
-			element = 'SOURCEFILE'
+			element = 'BUNDLE'
 			limit {
 				counter = 'LINE'
 				minimum = minimumServiceCoverage

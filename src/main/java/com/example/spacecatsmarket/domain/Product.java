@@ -1,17 +1,22 @@
 package com.example.spacecatsmarket.domain;
 
+import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Entity
 public class Product {
 
-	private final String id;
-	private final String name;
-	private final String description;
-	private final BigDecimal price;
-	private final String categoryId;
-	private final String sellerEmail;
-	private final int stockQuantity;
+	protected Product() {}
+
+	@Id
+	private String id;
+	private String name;
+	private String description;
+	private BigDecimal price;
+	private String categoryId;
+	private String sellerEmail;
+	private int stockQuantity;
 
 	public Product(
 			String id,
